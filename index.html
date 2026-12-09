@@ -354,22 +354,13 @@
     }
 
     .section-container {
-      width: min(1240px, 92%);
+      width: min(860px, 100%);
       margin: 0 auto;
     }
 
     .section-heading {
       text-align: center;
-      margin-bottom: 52px;
-    }
-
-    .section-heading p {
-      color: var(--slate);
-      font-size: 0.82rem;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      margin-bottom: 8px;
+      margin-bottom: 36px;
     }
 
     .section-heading h1 {
@@ -378,90 +369,76 @@
       line-height: 1.2;
     }
 
-    .apps-grid {
+    .app-group + .app-group {
+      margin-top: 42px;
+    }
+
+    .app-group h2 {
+      color: var(--navy);
+      font-size: clamp(1.4rem, 3vw, 1.85rem);
+      margin-bottom: 14px;
+    }
+
+    .app-list {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 28px;
-      align-items: stretch;
+      gap: 14px;
     }
 
     .card {
-    background: var(--card-bg);
-    border-radius: 18px;
-    overflow: hidden;
-    padding: 0;
-    box-shadow: var(--shadow);
-    border: 1px solid rgba(16, 35, 61, 0.06);
-    display: flex;
-    flex-direction: column;
-    min-height: 420px;
-    transition:
-        transform 0.22s ease,
-        box-shadow 0.22s ease;
-}
-.card-image {
-    height: 240px;
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-}
-
-.card-content {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    padding: 28px 30px 30px;
-}
-
-.card-content h2 {
-    color: var(--navy);
-    font-size: 1.55rem;
-    line-height: 1.3;
-    margin-bottom: 14px;
-}
-
-.card-content p {
-    color: #5c6673;
-    font-size: 1.02rem;
-    line-height: 1.65;
-    margin-bottom: 26px;
-}    
-    .card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 22px 45px rgba(16, 35, 61, 0.16);
+      display: grid;
+      grid-template-columns: 88px minmax(0, 1fr);
+      grid-template-areas:
+        "logo title"
+        "logo description"
+        "logo link";
+      column-gap: 24px;
+      row-gap: 6px;
+      align-items: start;
+      padding: 22px 24px;
+      background: var(--card-bg);
+      border: 1px solid rgba(16, 35, 61, 0.1);
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(16, 35, 61, 0.06);
     }
-.card-content h2 {
-    color: var(--navy);
-    font-size: 1.55rem;
-    line-height: 1.3;
-    margin-bottom: 18px;
-}
 
-.card-content p {
-    color: #5c6673;
-    font-size: 1.02rem;
-    line-height: 1.65;
-    margin-bottom: 28px;
-}
+    .card-image {
+      grid-area: logo;
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1;
+      object-fit: contain;
+      border-radius: 12px;
+    }
+
+    .card h3 {
+      grid-area: title;
+      color: var(--navy);
+      font-size: 1.24rem;
+      line-height: 1.3;
+    }
+
+    .card p {
+      grid-area: description;
+      color: #526072;
+      line-height: 1.6;
+    }
+
     .card-button {
-      display: inline-block;
-      align-self: flex-start;
-      margin-top: auto;
-      padding: 11px 20px;
-      border-radius: 8px;
-      background: var(--navy-light);
-      color: #ffffff;
-      text-decoration: none;
+      grid-area: link;
+      justify-self: start;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      color: var(--navy-light);
       font-weight: 700;
-      transition:
-        background 0.2s ease,
-        transform 0.2s ease;
+      text-underline-offset: 3px;
     }
 
     .card-button:hover,
     .card-button:focus-visible {
-      background: #294c76;
-      transform: translateY(-1px);
+      color: #294c76;
     }
 
     /* ---------- ABOUT ---------- */
@@ -537,10 +514,6 @@
     /* ---------- TABLET ---------- */
 
     @media (max-width: 980px) {
-      .apps-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
       .nav-links {
         gap: 18px;
       }
@@ -592,12 +565,20 @@
         width: min(310px, 100%);
       }
 
-      .apps-grid {
-        grid-template-columns: 1fr;
+      .applications {
+        padding: 56px 18px 64px;
       }
 
       .card {
-        min-height: auto;
+        grid-template-columns: 52px minmax(0, 1fr);
+        grid-template-areas:
+          "logo title"
+          "description description"
+          "link link";
+        align-items: center;
+        column-gap: 14px;
+        row-gap: 8px;
+        padding: 16px;
       }
     }
   </style>
@@ -664,240 +645,87 @@
     </section>
 
 
-  <section class="applications" id="applications">
+  <section class="applications" id="applications" aria-labelledby="applications-title">
+      <div class="section-container">
+        <div class="section-heading">
+          <h1 id="applications-title">Applications</h1>
+        </div>
 
-  <div class="section-container">
-
-    <div class="section-heading">
-      <p>Applications</p>
-      <h1>Tools built for real interests</h1>
-    </div>
-
-    <div class="apps-grid">
-
-      <article class="card">
-  <div
-    class="card-image"
-    style="background-image: url('images/garden-journal-icon.png');"
-    role="img"
-    aria-label="Garden Journal app icon"
-  ></div>
-
-  <div class="card-content">
-    
-            <h2>Garden Journal</h2>
-
-            <p>
-              Plan, organize, and manage your garden
-              throughout every season.
-            </p>
-
-            <a
-  href="https://gardenjournalplanner.com"
-  class="card-button"
-  target="_blank"
-  rel="noopener noreferrer"
->
-  Visit App
-            </a>
-
-  </div>
-
-      </article>
-        
-<article class="card">
-
-  <div
-    class="card-image"
-    style="background-image: url('images/Ceramics-Studio-Manager.png');"
-    role="img"
-    aria-label="Clay Studio Manager app icon">
-  </div>
-
-  <div class="card-content">
-
-    <h2>Clay Studio Manager</h2>
-
-    <p>
-      Studio management software built specifically
-      for ceramic artists and teaching studios.
-    </p>
-
-    <a
-      href="https://claystudio.gardenshedclay.com"
-      class="card-button"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      Visit App
-    </a>
-
-  </div>
-
-</article>
-      
-<article class="card">
-
-  <div
-    class="card-image"
-    style="background-image: url('images/investing-copilot.png');"
-    role="img"
-    aria-label="Investing Copilot app icon">
-  </div>
-
-  <div class="card-content">
-
-    <h2>Investing Copilot</h2>
-
-    <p>
-      Advanced workstation-style analytics for investors
-      researching markets and hard assets.
-    </p>
-
-    <a
-      href="https://investingcopilot.gardenshedclay.com"
-      class="card-button"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      Visit App
-    </a>
-
-  </div>
-
-</article>  
-      
-      <article class="card">
-
-  <div
-    class="card-image"
-    style="background-image: url('images/congressional-tracker-navy.png');"
-    role="img"
-    aria-label="Congressional Tracker app icon">
-  </div>
-
-  <div class="card-content">
-
-    <h2>Congressional Tracker</h2>
-
-    <p>
-      Track congressional financial disclosures,
-      committee activity, and market insights.
-    </p>
-
-    <a
-      href="https://congressionaltracker.gardenshedclay.com"
-      class="card-button"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      Visit App
-    </a>
-
-  </div>
-
-</article>
-
-<article class="card">
-
-  <div
-    class="card-image"
-    style="background-image: url('images/shortwave-decoder.png');"
-    role="img"
-    aria-label="Shortwave Decoder app icon">
-  </div>
-
-  <div class="card-content">
-
-    <h2>Shortwave Decoder</h2>
-
-    <p>
-      Decode CW and RTTY transmissions, identify stations,
-      and explore the world of shortwave radio.
-    </p>
-
-    <a
-      href="https://wave-decode-hub.base44.app"
-      class="card-button"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      Visit App
-    </a>
-  </div>
-
-</article>
-
-    <article class="card">
-
-  <div
-    class="card-image"
-    style="background-image: url('images/MMPromoterlogo.png');"
-    role="img"
-    aria-label="MM-Promoter application">
-  </div>
-
-  <div class="card-content">
-
-    <h2>MM-Promoter</h2>
-
-    <p>
-      Plan campaigns, manage brands, track social performance,
-      and measure marketing results from one workspace.
-    </p>
-
-    <a
-      href="https://mmpromoter.com"
-      class="card-button"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      Visit App
-    </a>
-
-  </div>
-
-</article>
-
-        <article class="card" id="role-exchange">
-          <div
-            class="card-image"
-            style="background-image: url('images/role-exchange.webp');"
-            role="img"
-            aria-label="Role Exchange app icon">
+        <section class="app-group" aria-labelledby="hobbies-interests">
+          <h2 id="hobbies-interests">Hobbies &amp; Interests</h2>
+          <div class="app-list">
+            <article class="card">
+              <img class="card-image" src="images/garden-journal-icon.png" alt="" width="88" height="88" loading="lazy">
+              <h3>Garden Journal</h3>
+              <p>Plan what to grow and keep a record of your garden from season to season. Organize garden beds, plantings, and notes so you can look back at what worked.</p>
+              <a class="card-button" href="https://gardenjournalplanner.com" target="_blank" rel="noopener noreferrer"
+                 aria-label="Visit Garden Journal">Visit app <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="card">
+              <img class="card-image" src="images/shortwave-decoder.png" alt="" width="88" height="88" loading="lazy">
+              <h3>Shortwave Decoder</h3>
+              <p>Decode CW and RTTY transmissions and identify stations you pick up. Explore what’s on the air as you listen to shortwave radio.</p>
+              <a class="card-button" href="https://wave-decode-hub.base44.app" target="_blank" rel="noopener noreferrer"
+                 aria-label="Visit Shortwave Decoder">Visit app <span aria-hidden="true">→</span></a>
+            </article>
           </div>
+        </section>
 
-          <div class="card-content">
-            <h2>Role Exchange</h2>
-            <p>Find fully remote U.S. jobs, tailor résumés and cover letters, and track applications. Free for job seekers.</p>
-            <a href="https://roleexchange.com/" class="card-button" target="_blank" rel="noopener noreferrer">
-              Visit App
-            </a>
+        <section class="app-group" aria-labelledby="work-business">
+          <h2 id="work-business">Work &amp; Business</h2>
+          <div class="app-list">
+            <article class="card" id="craftcompass">
+              <img class="card-image" src="images/craftcompass.webp" alt="" width="88" height="88" loading="lazy">
+              <h3>CraftCompass</h3>
+              <p>Find craft fairs, galleries, and shops where you can show and sell your work. Track applications and deadlines as you plan your next season.</p>
+              <a class="card-button" href="https://www.mycraftcompass.com/" target="_blank" rel="noopener noreferrer"
+                 aria-label="Visit CraftCompass">Visit app <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="card">
+              <img class="card-image" src="images/Ceramics-Studio-Manager.png" alt="" width="88" height="88" loading="lazy">
+              <h3>Clay Studio Manager</h3>
+              <p>Organize the day-to-day work of a ceramics studio in one place. It’s built for independent potters and studios that teach classes.</p>
+              <a class="card-button" href="https://claystudio.gardenshedclay.com" target="_blank" rel="noopener noreferrer"
+                 aria-label="Visit Clay Studio Manager">Visit app <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="card" id="role-exchange">
+              <img class="card-image" src="images/role-exchange.webp" alt="" width="88" height="88" loading="lazy">
+              <h3>Role Exchange</h3>
+              <p>Find fully remote U.S. jobs, tailor your résumé and cover letter, and track applications for free. Recruiters can discover candidates who’ve opted in and request introductions.</p>
+              <a class="card-button" href="https://roleexchange.com/" target="_blank" rel="noopener noreferrer"
+                 aria-label="Visit Role Exchange">Visit app <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="card">
+              <img class="card-image" src="images/MMPromoterlogo.png" alt="" width="88" height="88" loading="lazy">
+              <h3>MM-Promoter</h3>
+              <p>Plan marketing campaigns and manage your brands from one workspace. Track social performance and see how your marketing efforts are doing.</p>
+              <a class="card-button" href="https://mmpromoter.com" target="_blank" rel="noopener noreferrer"
+                 aria-label="Visit MM-Promoter">Visit app <span aria-hidden="true">→</span></a>
+            </article>
           </div>
-        </article>
+        </section>
 
-        <article class="card" id="craftcompass">
-          <div
-            class="card-image"
-            style="background-image: url('images/craftcompass.webp');"
-            role="img"
-            aria-label="CraftCompass app icon">
+        <section class="app-group" aria-labelledby="research">
+          <h2 id="research">Research</h2>
+          <div class="app-list">
+            <article class="card">
+              <img class="card-image" src="images/congressional-tracker-navy.png" alt="" width="88" height="88" loading="lazy">
+              <h3>Congressional Tracker</h3>
+              <p>Research congressional financial disclosures, bills, and committee activity. Follow hearings and explore how congressional activity intersects with markets.</p>
+              <a class="card-button" href="https://congressionaltracker.gardenshedclay.com" target="_blank" rel="noopener noreferrer"
+                 aria-label="Visit Congressional Tracker">Visit app <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="card">
+              <img class="card-image" src="images/investing-copilot.png" alt="" width="88" height="88" loading="lazy">
+              <h3>Investing Copilot</h3>
+              <p>Research markets and hard assets in a dedicated analytics workspace. Compare market information as you investigate an investment idea.</p>
+              <a class="card-button" href="https://investingcopilot.gardenshedclay.com" target="_blank" rel="noopener noreferrer"
+                 aria-label="Visit Investing Copilot">Visit app <span aria-hidden="true">→</span></a>
+            </article>
           </div>
-
-          <div class="card-content">
-            <h2>CraftCompass</h2>
-            <p>Discover nearby craft fairs, markets, and shops in the U.S. and Canada, and find opportunities to apply as a vendor.</p>
-            <a href="https://www.mycraftcompass.com/" class="card-button" target="_blank" rel="noopener noreferrer">
-              Visit App
-            </a>
-          </div>
-        </article>
-     </div>
-
+        </section>
       </div>
-
     </section>
-
 
     <section class="about" id="about">
 

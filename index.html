@@ -18,7 +18,7 @@
 
   <meta
     name="description"
-    content="Problem-solving software for gardeners, potters, investors, and radio enthusiasts."
+    content="Practical solutions for business, hobbies, and research."
   >
 
   <link rel="canonical" href="https://lestersapps.com/">
@@ -33,14 +33,14 @@
         "@id": "https://lestersapps.com/#organization",
         "name": "Lester's Apps",
         "url": "https://lestersapps.com/",
-        "description": "Independent software publisher creating practical applications for gardening, ceramics, investing, public information, marketing, and shortwave radio."
+        "description": "Independent publisher of solutions for business, careers, hobbies, and research."
       },
       {
         "@type": "WebSite",
         "@id": "https://lestersapps.com/#website",
         "url": "https://lestersapps.com/",
         "name": "Lester's Apps",
-        "description": "Problem-solving software for gardeners, potters, investors, marketers, and radio enthusiasts.",
+        "description": "Practical solutions for business, hobbies, and research.",
         "publisher": {
           "@id": "https://lestersapps.com/#organization"
         }
@@ -239,12 +239,11 @@
     /* ---------- HERO ---------- */
 
     .hero {
-      min-height: 610px;
       display: flex;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 80px 24px 125px;
+      padding: 34px 24px;
 
       background:
         radial-gradient(
@@ -291,34 +290,19 @@
       z-index: 2;
     }
 
-    .hero-logo {
-      display: block;
-      width: min(690px, 88vw);
-      height: auto;
-      margin: 0 auto 36px;
-      background: transparent;
-    }
-
     .hero-copy {
       max-width: 850px;
       margin: 0 auto;
-      font-size: clamp(1.15rem, 2.1vw, 1.7rem);
+      font-size: clamp(1.2rem, 2.3vw, 1.65rem);
       line-height: 1.55;
       font-weight: 400;
       color: rgba(255, 255, 255, 0.94);
     }
 
-    .hero-actions {
-      margin-top: 42px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 16px;
-    }
-
     .hero-button {
-      min-width: 190px;
-      padding: 14px 22px;
+      display: inline-block;
+      margin-top: 14px;
+      padding: 10px 16px;
       border: 1px solid var(--border);
       background: rgba(255, 255, 255, 0.08);
       color: #ffffff;
@@ -344,7 +328,7 @@
     /* ---------- APPLICATIONS ---------- */
 
     .applications {
-      padding: 88px 24px 100px;
+      padding: 42px 24px 76px;
       background:
         linear-gradient(
           180deg,
@@ -543,30 +527,11 @@
       }
 
       .hero {
-        min-height: 560px;
-        padding: 64px 18px 90px;
-      }
-
-      .hero-logo {
-        width: min(560px, 96vw);
-        margin-bottom: 28px;
-      }
-
-      .hero-copy {
-        font-size: 1.08rem;
-      }
-
-      .hero-actions {
-        flex-direction: column;
-        align-items: center;
-      }
-
-      .hero-button {
-        width: min(310px, 100%);
+        padding: 24px 18px;
       }
 
       .applications {
-        padding: 56px 18px 64px;
+        padding: 30px 18px 54px;
       }
 
       .card {
@@ -596,7 +561,7 @@
 
       <ul class="nav-links">
         <li><a href="#home">Home</a></li>
-        <li><a href="#applications">Apps</a></li>
+        <li><a href="#applications">Solutions</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#updates">Updates</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -608,47 +573,17 @@
 
   <main>
 
-    <section class="hero" id="home">
-
+    <section class="hero" id="home" aria-label="About Lester’s Apps">
       <div class="hero-content">
-
-        <img
-          class="hero-logo"
-          src="images/Lesters-apps-new-logo.png"
-          alt="Lester's Apps — apps for people" 
-    
-        >
-
-        <p class="hero-copy">
-          Problem-solving software for gardeners, potters,
-          investors, and radio enthusiasts.
-        </p>
-
-        <div class="hero-actions">
-
-          <a class="hero-button" href="#applications">
-            Explore the Apps
-          </a>
-
-          <a class="hero-button" href="#about">
-            About Lester
-          </a>
-
-          <a class="hero-button" href="#updates">
-            Latest Updates
-          </a>
-
-        </div>
-
+        <p class="hero-copy">Practical solutions for business, hobbies, and research.</p>
+        <a class="hero-button" href="#applications">Explore solutions <span aria-hidden="true">↓</span></a>
       </div>
-
     </section>
 
-
-  <section class="applications" id="applications" aria-labelledby="applications-title">
+    <section class="applications" id="applications" aria-labelledby="applications-title">
       <div class="section-container">
         <div class="section-heading">
-          <h1 id="applications-title">Applications</h1>
+          <h1 id="applications-title">Solutions</h1>
         </div>
 
         <section class="app-group" aria-labelledby="business-career">
@@ -735,7 +670,7 @@
 
         <p>
           I'm Lester Morris, an independent application builder
-          based in Philadelphia. I create practical software for
+          based in Philadelphia. I build practical solutions for
           communities and interests I understand, including
           gardening, ceramics, investing, public information,
           and shortwave radio.
@@ -751,7 +686,7 @@
       <h2>Get in touch</h2>
 
       <p>
-        Questions about an application or interested in what
+        Questions about a solution or interested in what
         I'm building next?
       </p>
 
